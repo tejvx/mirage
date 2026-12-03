@@ -1,15 +1,10 @@
 services:
   - type: web
     name: mirage-browser
-    runtime: go
+    runtime: docker
     plan: free
     region: oregon
-    buildCommand: >-
-      cd web && npx -y pnpm@12.21.0 install --no-frozen-lockfile --allow-build esbuild --allow-build @tailwindcss/oxide && npx -y pnpm@12.21.0 run build && cd .. && CGO_ENABLED=0 go build -ldflags="-s -w" -o mirage ./cmd/mirage
-    startCommand: ./mirage serve --public
     healthCheckPath: /healthz
     envVars:
       - key: PUBLIC_MODE
         value: "true"
-      - key: GO_FLAGS
-        value: ""

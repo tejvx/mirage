@@ -4,6 +4,7 @@
 *.har
 .env
 web/node_modules/
-dist/
+/dist/
 coverage/
 *.log
+*.tsbuildinfo
