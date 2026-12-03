@@ -1,0 +1,9 @@
+/mirage
+/mirage.exe
+*.exe
+*.har
+.env
+web/node_modules/
+dist/
+coverage/
+*.log
